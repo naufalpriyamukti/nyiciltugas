@@ -1,22 +1,26 @@
 {
-  "name": "nodejs",
+  "name": "onlineshopgame",
   "version": "1.0.0",
-  "description": "",
+  "description": "Website online shop untuk top-up game dengan tema retro yang nostalgik! Dibangun dengan Node.js, Express, dan MySQL dengan integrasi pembayaran Midtrans.",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@types/node": "^22.13.11",
     "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.10",
     "express": "^5.1.0",
     "express-session": "^1.18.2",
+    "jsonwebtoken": "^9.0.2",
     "midtrans-client": "^1.4.3",
-    "mysql2": "^3.14.3"
+    "mjs": "^1.0.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.3",
+    "pg": "^8.16.3"
   }
 }
