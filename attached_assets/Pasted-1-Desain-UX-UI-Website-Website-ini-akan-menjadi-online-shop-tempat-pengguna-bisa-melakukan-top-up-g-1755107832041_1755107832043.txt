@@ -1,0 +1,179 @@
+1. Desain UX/UI Website
+Website ini akan menjadi online shop tempat pengguna bisa melakukan top-up game. Desain UI/UX akan mengusung tema retro game dengan nuansa pixelated yang membawa kembali era arcade klasik. Website ini akan memiliki dua bagian utama: untuk user (pembeli) dan admin/penjual.
+
+Fitur Utama Website
+Homepage dan Desain UX/UI:
+
+Tema Retro Game: Desain website mengusung tema retro game dengan grafik pixelated, font ala 8-bit, dan warna neon untuk menonjolkan kesan klasik dan nostalgia.
+
+Header dan Logo: Logo bertema game retro (misalnya, ikon joystick atau karakter pixel) dan navigation bar untuk mengakses berbagai bagian seperti Home, Login, Register, dan Dashboard (Admin).
+
+Banner Promosi: Menampilkan banner promosi atau diskon untuk top-up game yang sedang populer.
+
+Kategori Game: Kategori game ditampilkan dengan gambar kecil, diurutkan berdasarkan jenisnya, seperti Mobile Legends, PUBG, Dota 2, Free Fire, dll.
+
+Tombol Call-to-Action (CTA): Tombol dengan gaya retro yang mengarahkan pengguna untuk login atau register atau menuju checkout.
+
+Footer: Berisi informasi kontak, kebijakan privasi, dan syarat & ketentuan.
+
+Halaman Produk (Game):
+
+Daftar Produk: Halaman ini menampilkan daftar game yang bisa di-top-up. Setiap produk memiliki ID, nama game, harga, deskripsi singkat, dan jumlah top-up yang tersedia.
+
+Filter dan Pencarian: Pengguna dapat mencari produk berdasarkan nama game dan memfilter berdasarkan kategori (misalnya, berdasarkan harga atau jenis game).
+
+Tombol Beli: Setiap game memiliki tombol "Beli" untuk mengarahkan pengguna ke halaman checkout.
+
+Proses Checkout:
+
+Ringkasan Pesanan: Setelah memilih produk, pengguna melihat ringkasan game, jumlah top-up, dan harga total.
+
+Metode Pembayaran: Pengguna memilih metode pembayaran yang disediakan oleh Midtrans (kartu kredit, bank transfer, atau metode lain).
+
+Formulir Pembayaran: Pengguna memasukkan data pembayaran dan mengonfirmasi pesanan.
+
+Redirect ke Midtrans: Setelah mengonfirmasi pembayaran, pengguna diarahkan ke halaman pembayaran Midtrans untuk menyelesaikan transaksi.
+
+Status Pembayaran:
+
+Pembayaran Berhasil: Jika pembayaran berhasil, pengguna melihat status "Pembayaran Berhasil" dengan detail transaksi.
+
+Pembayaran Sedang Diproses: Jika pembayaran sedang diproses, status menunjukkan "Pembayaran Sedang Diproses" dengan estimasi waktu.
+
+Pembayaran Gagal: Jika pembayaran gagal, pengguna diberikan notifikasi untuk mencoba metode pembayaran lain.
+
+Halaman Admin:
+
+Login Admin: Admin memiliki login terpisah dengan form login admin (email dan password) untuk mengakses dashboard admin.
+
+CRUD Produk: Admin dapat:
+
+Menambah Produk baru (game dan jumlah top-up).
+
+Melihat Produk yang tersedia di platform.
+
+Mengedit Produk (harga, stok, deskripsi).
+
+Menghapus Produk jika tidak lagi dijual.
+
+Melihat Semua Pengguna: Admin dapat melihat daftar semua pengguna yang telah mendaftar di platform, termasuk nama, email, dan tanggal pendaftaran.
+
+Melihat Pembayaran: Admin dapat melihat status pembayaran (berhasil, sedang diproses, gagal).
+
+Statistik Penjualan: Admin dapat melihat grafik penjualan untuk periode tertentu (mingguan, bulanan) dan melihat produk yang paling laris.
+
+Form Login dan Register:
+
+Form Login untuk User:
+
+Email dan Password.
+
+Tombol Login dan Tombol Register jika belum memiliki akun.
+
+Form Register untuk User:
+
+Username, Email, Password, dan Confirm Password.
+
+Pilih User sebagai role.
+
+Form Login untuk Admin:
+
+Email dan Password.
+
+Tombol Login yang hanya bisa diakses oleh admin.
+
+Form Register untuk Admin:
+
+Admin hanya bisa didaftarkan oleh super admin dengan Username, Email, dan Password.
+
+2. Metode Pembayaran (Midtrans Sandbox)
+Untuk pembayaran, website ini akan mengintegrasikan Midtrans Sandbox untuk memungkinkan pengguna melakukan top-up game menggunakan kartu kredit, bank transfer, dan Indomaret.
+
+Integrasi Pembayaran Midtrans:
+
+Gunakan Midtrans Sandbox API untuk menangani transaksi pembayaran.
+
+Pilihan metode pembayaran:
+
+Credit Card
+
+Bank Transfer
+
+Indomaret
+
+Snap API: Digunakan untuk menampilkan halaman pembayaran dan mengarahkan pengguna ke halaman pembayaran Midtrans.
+
+Flow Pembayaran:
+
+Pengguna memilih produk dan melakukan checkout.
+
+Setelah itu, mereka akan diarahkan ke halaman pembayaran Midtrans.
+
+Setelah transaksi selesai, pengguna akan diberi status pembayaran yang sesuai: Berhasil, Sedang Diproses, atau Gagal.
+
+3. Backend Menggunakan Midtrans Sandbox
+Integrasi Backend dengan Midtrans Sandbox:
+
+Dapatkan API Keys: Anda perlu mendaftar di Midtrans Dashboard untuk mendapatkan Server Key dan Client Key yang digunakan untuk integrasi API.
+
+Midtrans Core API: Gunakan Midtrans Core API untuk membuat transaksi dan mengarahkan pengguna ke halaman pembayaran.
+
+Midtrans Snap API: Gunakan Snap API untuk menangani pembayaran melalui frontend (JavaScript).
+
+4. Referensi Website Online Shop Top-Up Game
+Untuk memberikan referensi UX/UI yang baik dalam desain website online shop top-up game, berikut adalah beberapa website yang bisa dijadikan referensi:
+
+GoPayTopUp (GoPayTopUp):
+
+Menyediakan berbagai metode pembayaran dengan tampilan yang sederhana dan bersih.
+
+Memungkinkan pengguna memilih game dan jumlah top-up dengan sangat mudah.
+
+Codashop (Codashop):
+
+Website dengan desain yang sangat ramah pengguna dan menawarkan banyak pilihan game.
+
+Menyediakan sistem pencarian yang mudah dan metode pembayaran yang bervariasi.
+
+UniPin (UniPin):
+
+Platform ini memiliki antarmuka yang menarik dan responsif.
+
+Menyediakan berbagai jenis game dan voucher dengan kemudahan proses checkout.
+
+Kiosgame (Kiosgame):
+
+Platform yang menyediakan top-up untuk game-game populer, dengan pilihan pembayaran yang beragam dan cara pemilihan produk yang efisien.
+
+5. Desain UX/UI Retro Game
+Website akan menggunakan desain retro game untuk meningkatkan pengalaman pengguna dengan nuansa 80-an dan 90-an yang mengingatkan pada arcade klasik.
+
+Elemen Visual:
+
+Font Pixelated: Gunakan font dengan tampilan pixelated untuk judul, tombol, dan teks lainnya.
+
+Ikon Game Retro: Gunakan ikon joystick, gamepad, dan karakter pixel untuk memperkuat tema retro.
+
+Animasi: Gunakan animasi pixelated atau retro-style loading screen.
+
+Warna Neon: Gunakan warna neon terang seperti biru, hijau, merah untuk tombol dan elemen interaktif lainnya.
+
+Navigasi yang Simpel: Desain dengan navigasi yang mudah diakses, tanpa banyak gangguan, menggunakan tombol besar dengan efek hover ala retro.
+
+Tombol dan Elemen Interaktif:
+
+Tombol “Beli”, “Login”, “Register”, dan “Checkout” menggunakan gaya retro dengan efek hover yang menarik.
+
+Efek loading berbentuk pixelated.
+
+6. Database MySQL
+Agar aplikasi dapat berjalan di laptop lokal Anda, MySQL digunakan untuk menyimpan data pengguna, produk, pesanan, dan pembayaran.
+
+Instalasi MySQL: Pastikan Anda telah menginstal MySQL di laptop Anda. Gunakan Laragon atau XAMPP untuk membuat server lokal dengan mudah.
+
+Pengaturan Database: Buat database online_shop dan tabel-tabel seperti users, products, orders, dan payments untuk menyimpan data yang diperlukan.
+
+EJS dan CSS: Gunakan EJS (Embedded JavaScript) sebagai template engine untuk menghasilkan tampilan dinamis berdasarkan data dari database. Gunakan CSS untuk memberikan desain retro game pada halaman-halaman UI.
+
+Kesimpulan
+Dengan prompt ini, Anda dapat membangun website online shop top-up game yang dilengkapi dengan desain retro game, metode pembayaran Midtrans Sandbox, dan berbagai fitur admin dashboard. Website ini memungkinkan pengguna untuk checkout dan melakukan top-up game, sementara admin dapat mengelola produk, melihat statistik penjualan, dan mengelola pembayaran.
