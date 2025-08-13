@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Retro Game Shop' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="/">🎮 RETRO GAME SHOP</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">HOME</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <li><span class="welcome">Hi, <%= user.username %>!</span></li>
+                    <li><a href="/logout" class="btn-logout">LOGOUT</a></li>
+                <% } else { %>
+                    <li><a href="/login">LOGIN</a></li>
+                    <li><a href="/register">REGISTER</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <%- body %>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Retro Game Shop. All rights reserved.</p>
+            <p>🕹️ Bringing back the arcade nostalgia 🕹️</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-YOUR_CLIENT_KEY"></script>
+</body>
+</html>

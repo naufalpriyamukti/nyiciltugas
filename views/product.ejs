@@ -1,0 +1,94 @@
+
+<% 
+const title = product.name + ' - Retro Game Shop';
+%>
+
+<div class="product-detail-container">
+    <div class="product-detail">
+        <div class="product-image-large">
+            <img src="<%= product.image_url %>" alt="<%= product.name %>" onerror="this.src='/images/default-game.png'">
+        </div>
+        
+        <div class="product-info-large">
+            <h1 class="product-title"><%= product.name %></h1>
+            <p class="product-description-large"><%= product.description %></p>
+            
+            <div class="product-details">
+                <div class="price-display">
+                    <span class="price-label">HARGA:</span>
+                    <span class="price-amount">Rp <%= product.price.toLocaleString() %></span>
+                </div>
+                
+                <div class="stock-display">
+                    <span class="stock-label">STOCK:</span>
+                    <span class="stock-amount"><%= product.stock %> tersedia</span>
+                </div>
+            </div>
+            
+            <% if (typeof user !== 'undefined' && user) { %>
+                <form id="checkout-form" class="checkout-form">
+                    <div class="quantity-selector">
+                        <label for="quantity">JUMLAH:</label>
+                        <select id="quantity" name="quantity" class="form-select">
+                            <% for(let i = 1; i <= Math.min(10, product.stock); i++) { %>
+                                <option value="<%= i %>"><%= i %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    
+                    <input type="hidden" name="productId" value="<%= product.id %>">
+                    <button type="submit" class="btn-checkout">🛒 CHECKOUT SEKARANG</button>
+                </form>
+            <% } else { %>
+                <div class="login-prompt">
+                    <p>Silahkan <a href="/login">login</a> untuk melakukan pembelian</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('checkout-form')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    try {
+        const response = await fetch('/checkout', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.token) {
+            snap.pay(result.token, {
+                onSuccess: function(result) {
+                    alert('Pembayaran berhasil!');
+                    window.location.href = '/';
+                },
+                onPending: function(result) {
+                    alert('Pembayaran sedang diproses!');
+                    window.location.href = '/';
+                },
+                onError: function(result) {
+                    alert('Pembayaran gagal!');
+                },
+                onClose: function() {
+                    alert('Pembayaran dibatalkan!');
+                }
+            });
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Terjadi kesalahan!');
+    }
+});
+</script>
+
+<%- include('layout.ejs', { body: '' }) %>

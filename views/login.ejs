@@ -1,0 +1,40 @@
+
+<% 
+const title = 'Login - Retro Game Shop';
+%>
+
+<div class="auth-container">
+    <div class="auth-form">
+        <h2 class="auth-title">🎮 LOGIN 🎮</h2>
+        
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+        
+        <form action="/login" method="POST" class="login-form">
+            <div class="form-group">
+                <label for="email">EMAIL:</label>
+                <input type="email" id="email" name="email" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">PASSWORD:</label>
+                <input type="password" id="password" name="password" required class="form-input">
+            </div>
+            
+            <button type="submit" class="btn-submit">LOGIN</button>
+        </form>
+        
+        <div class="auth-links">
+            <p>Belum punya akun? <a href="/register">Daftar di sini</a></p>
+        </div>
+        
+        <div class="admin-info">
+            <p><strong>Demo Admin:</strong></p>
+            <p>Email: admin@example.com</p>
+            <p>Password: admin123</p>
+        </div>
+    </div>
+</div>
+
+<%- include('layout.ejs', { body: '' }) %>

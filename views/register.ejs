@@ -1,0 +1,44 @@
+
+<% 
+const title = 'Register - Retro Game Shop';
+%>
+
+<div class="auth-container">
+    <div class="auth-form">
+        <h2 class="auth-title">🎮 REGISTER 🎮</h2>
+        
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+        
+        <form action="/register" method="POST" class="register-form">
+            <div class="form-group">
+                <label for="username">USERNAME:</label>
+                <input type="text" id="username" name="username" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">EMAIL:</label>
+                <input type="email" id="email" name="email" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">PASSWORD:</label>
+                <input type="password" id="password" name="password" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">CONFIRM PASSWORD:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required class="form-input">
+            </div>
+            
+            <button type="submit" class="btn-submit">REGISTER</button>
+        </form>
+        
+        <div class="auth-links">
+            <p>Sudah punya akun? <a href="/login">Login di sini</a></p>
+        </div>
+    </div>
+</div>
+
+<%- include('layout.ejs', { body: '' }) %>

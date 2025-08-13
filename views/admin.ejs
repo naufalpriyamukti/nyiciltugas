@@ -1,0 +1,158 @@
+
+<% 
+const title = 'Admin Dashboard - Retro Game Shop';
+%>
+
+<div class="admin-container">
+    <h1 class="admin-title">🎮 ADMIN DASHBOARD 🎮</h1>
+    
+    <div class="admin-tabs">
+        <button class="tab-btn active" onclick="showTab('products')">PRODUCTS</button>
+        <button class="tab-btn" onclick="showTab('users')">USERS</button>
+        <button class="tab-btn" onclick="showTab('orders')">ORDERS</button>
+    </div>
+    
+    <!-- Products Tab -->
+    <div id="products-tab" class="tab-content active">
+        <div class="section-header">
+            <h2>MANAGE PRODUCTS</h2>
+            <button class="btn-add" onclick="showAddProductForm()">ADD PRODUCT</button>
+        </div>
+        
+        <div id="add-product-form" class="add-form" style="display: none;">
+            <h3>ADD NEW PRODUCT</h3>
+            <form action="/admin/products" method="POST">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Product Name" required class="form-input">
+                    <input type="text" name="image_url" placeholder="Image URL" class="form-input">
+                </div>
+                <div class="form-row">
+                    <input type="number" name="price" placeholder="Price" required class="form-input">
+                    <input type="number" name="stock" placeholder="Stock" required class="form-input">
+                </div>
+                <textarea name="description" placeholder="Description" required class="form-textarea"></textarea>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">SAVE</button>
+                    <button type="button" class="btn-cancel" onclick="hideAddProductForm()">CANCEL</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>NAME</th>
+                        <th>PRICE</th>
+                        <th>STOCK</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% products.forEach(product => { %>
+                        <tr>
+                            <td><%= product.id %></td>
+                            <td><%= product.name %></td>
+                            <td>Rp <%= product.price.toLocaleString() %></td>
+                            <td><%= product.stock %></td>
+                            <td>
+                                <form action="/admin/products/<%= product.id %>/delete" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Are you sure?')">DELETE</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Users Tab -->
+    <div id="users-tab" class="tab-content">
+        <h2>REGISTERED USERS</h2>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>USERNAME</th>
+                        <th>EMAIL</th>
+                        <th>ROLE</th>
+                        <th>JOINED</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach(user => { %>
+                        <tr>
+                            <td><%= user.id %></td>
+                            <td><%= user.username %></td>
+                            <td><%= user.email %></td>
+                            <td><%= user.role.toUpperCase() %></td>
+                            <td><%= new Date(user.created_at).toLocaleDateString() %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Orders Tab -->
+    <div id="orders-tab" class="tab-content">
+        <h2>ORDER HISTORY</h2>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ORDER ID</th>
+                        <th>USER</th>
+                        <th>PRODUCT</th>
+                        <th>QUANTITY</th>
+                        <th>TOTAL</th>
+                        <th>STATUS</th>
+                        <th>DATE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach(order => { %>
+                        <tr>
+                            <td><%= order.order_id %></td>
+                            <td><%= order.username %></td>
+                            <td><%= order.product_name %></td>
+                            <td><%= order.quantity %></td>
+                            <td>Rp <%= order.total_amount.toLocaleString() %></td>
+                            <td><span class="status-<%= order.status %>"><%= order.status.toUpperCase() %></span></td>
+                            <td><%= new Date(order.created_at).toLocaleDateString() %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function showTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabName + '-tab').classList.add('active');
+    event.target.classList.add('active');
+}
+
+function showAddProductForm() {
+    document.getElementById('add-product-form').style.display = 'block';
+}
+
+function hideAddProductForm() {
+    document.getElementById('add-product-form').style.display = 'none';
+}
+</script>
+
+<%- include('layout.ejs', { body: '' }) %>

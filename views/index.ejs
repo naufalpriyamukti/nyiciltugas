@@ -1,0 +1,61 @@
+
+<% 
+const title = 'Retro Game Shop - Top Up Game Favorit Kamu';
+%>
+
+<div class="hero-banner">
+    <div class="hero-content">
+        <h1 class="hero-title">🎮 WELCOME TO RETRO GAME SHOP 🎮</h1>
+        <p class="hero-subtitle">Top up game favorit kamu dengan mudah dan aman!</p>
+        <div class="hero-pixels"></div>
+    </div>
+</div>
+
+<section class="products-section">
+    <h2 class="section-title">🏆 PILIH GAME FAVORIT KAMU 🏆</h2>
+    
+    <div class="products-grid">
+        <% products.forEach(product => { %>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="<%= product.image_url %>" alt="<%= product.name %>" onerror="this.src='/images/default-game.png'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name"><%= product.name %></h3>
+                    <p class="product-description"><%= product.description %></p>
+                    <div class="product-price">Rp <%= product.price.toLocaleString() %></div>
+                    <div class="product-stock">Stock: <%= product.stock %></div>
+                    <a href="/product/<%= product.id %>" class="btn-buy">BUY NOW</a>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2 class="section-title">🌟 KENAPA PILIH KAMI? 🌟</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>PROSES CEPAT</h3>
+            <p>Top up langsung masuk dalam hitungan detik</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>AMAN & TERPERCAYA</h3>
+            <p>Transaksi aman dengan sistem pembayaran Midtrans</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>HARGA TERBAIK</h3>
+            <p>Dapatkan harga terbaik dengan bonus menarik</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>24/7 SUPPORT</h3>
+            <p>Customer service siap membantu kapan saja</p>
+        </div>
+    </div>
+</section>
+
+<%- include('layout.ejs', { body: '' }) %>
